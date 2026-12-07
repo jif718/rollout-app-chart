@@ -1,0 +1,24 @@
+replicaCount: 2
+
+image:
+  repository: ""      # required, set per app
+  tag: ""             # required, written back by Jenkins
+  pullPolicy: IfNotPresent
+
+imagePullSecrets:
+  - name: harbor-secret
+
+containerPort: 8080
+service:
+  port: 8080
+
+host: ""              # required, set per app
+
+# canary steps driven by Argo Rollouts; setWeight becomes Istio VS weight
+canary:
+  steps:
+    - setWeight: 10
+    - pause: {}       # indefinite: wait for manual promote
+    - setWeight: 50
+    - pause: {}
+    - setWeight: 100
