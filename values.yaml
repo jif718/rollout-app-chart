@@ -22,3 +22,12 @@ canary:
     - setWeight: 50
     - pause: {}
     - setWeight: 100
+
+# extra container env vars, e.g. [{name: FOO, value: bar}]
+env: []
+
+probes:
+  liveness:
+    path: /
+  readiness:
+    path: /
