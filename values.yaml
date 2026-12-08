@@ -14,8 +14,13 @@ service:
 
 host: ""              # required, set per app
 
-# canary steps driven by Argo Rollouts; setWeight becomes Istio VS weight
+# THE canary switch. In gitops-lab it is injected by the ApplicationSet from
+# apps/<app>/config.yaml `istioCanary`; do not set it in apps/<app>/values.yaml.
+#   true : Rollout canary + Istio traffic routing (VS/DR/stable/canary svc)
+#   false: Rollout rolling update (no steps) + plain VS -> root svc
 canary:
+  enabled: true
+  # steps below apply only when enabled=true; setWeight becomes Istio VS weight
   steps:
     - setWeight: 10
     - pause: {}       # indefinite: wait for manual promote

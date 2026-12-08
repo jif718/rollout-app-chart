@@ -11,6 +11,7 @@ spec:
   http:
     - name: primary
       route:
+        {{- if include "rollout-app.canary" . }}
         - destination:
             host: {{ .Release.Name }}
             subset: stable
@@ -19,3 +20,8 @@ spec:
             host: {{ .Release.Name }}
             subset: canary
           weight: 0
+        {{- else }}
+        - destination:
+            host: {{ .Release.Name }}
+          weight: 100
+        {{- end }}

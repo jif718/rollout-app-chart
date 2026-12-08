@@ -12,6 +12,7 @@ spec:
       app.kubernetes.io/name: {{ .Release.Name }}
       app.kubernetes.io/instance: {{ .Release.Name }}
   strategy:
+    {{- if include "rollout-app.canary" . }}
     canary:
       stableService: {{ .Release.Name }}-stable
       canaryService: {{ .Release.Name }}-canary
@@ -27,6 +28,12 @@ spec:
             canarySubsetName: canary
       steps:
         {{- toYaml .Values.canary.steps | nindent 8 }}
+    {{- else }}
+    # canary off: no steps, no traffic routing -> plain zero-downtime rolling update
+    canary:
+      maxSurge: 1
+      maxUnavailable: 0
+    {{- end }}
   template:
     metadata:
       labels:
